@@ -1,0 +1,35 @@
+# Environment & Secrets
+.env
+.env.local
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Python Cache & Build
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Alerts, Logs & Media Artifacts
+alerts/
+*.mp4
+*.avi
+*.jpg
+*.jpeg
+*.png
+
+# YOLO / Model Weights
+*.pt
+*.onnx
+*.engine
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
