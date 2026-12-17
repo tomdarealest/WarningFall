@@ -31,15 +31,16 @@
 flowchart LR
     CAM["Camera Stream<br/>(USB / Iriun / RTSP)"] --> MAIN["main.py<br/>Video Loop & Ring Buffer"]
     MAIN --> DET["detector.py<br/>YOLOv8n-pose + ByteTrack"]
-    DET -->|Bình thường / Nghi ngờ| HUD["OpenCV Debug HUD"]
-    DET -->|Xác nhận ngã + track_id| NOTIF["notifier.py<br/>Multi-threading"]
-    MAIN -->|Pre + Post Fall Frames| NOTIF
-    NOTIF -->|sendPhoto: Toàn cảnh + Crop + Inline Keyboard| TG["Telegram Bot API"]
-    NOTIF -->|sendVideo: Clip .mp4| TG
-    NOTIF -->|Ghi log an toàn| LOG["alerts/events.json"]
-    NOTIF -->|Timer hết hạn| ESC["Escalation Alert"]
-    TG -->|Long Polling getUpdates| NOTIF
+    DET -->|"Bình thường / Nghi ngờ"| HUD["OpenCV Debug HUD"]
+    DET -->|"Xác nhận ngã + track_id"| NOTIF["notifier.py<br/>Multi-threading"]
+    MAIN -->|"Pre + Post Fall Frames"| NOTIF
+    NOTIF -->|"sendPhoto - Toàn cảnh, Crop, Inline Keyboard"| TG["Telegram Bot API"]
+    NOTIF -->|"sendVideo - Clip .mp4"| TG
+    NOTIF -->|"Ghi log an toàn"| LOG["alerts/events.json"]
+    NOTIF -->|"Timer hết hạn"| ESC["Escalation Alert"]
+    TG -->|"Long Polling getUpdates"| NOTIF
 ```
+
 
 ---
 
